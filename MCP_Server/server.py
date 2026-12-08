@@ -1676,7 +1676,9 @@ def create_locator(ctx: Context, time: float, name: str = "") -> str:
         ableton = get_ableton_connection()
         result = ableton.send_command("create_locator", {"time": time, "name": name})
         if result.get("created"):
-            return f"Created locator '{name}' at {time}"
+            return f"Created locator '{result.get('name', name)}' at {result.get('time', time)} (index {result.get('index')})"
+        elif result.get("already_existed"):
+            return f"Locator already existed at {result.get('time', time)}; now named '{result.get('name', name)}' (index {result.get('index')})"
         else:
             return result.get("error", "Failed to create locator")
     except Exception as e:

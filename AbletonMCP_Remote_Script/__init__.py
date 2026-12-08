@@ -3333,44 +3333,91 @@ class AbletonMCP(ControlSurface):
             self.log_message("Error getting locators: " + str(e))
             raise
 
+    # ---- AmpT fix 2026-12-08 (goodie3shoes/ableton-mcp, branch fix/locators) ----
+    # Upstream _create_locator ignored `time` and `name`: it toggled a cue at the
+    # playhead and reported the requested values as if they had been applied.
+    # Upstream _delete_locator wrote cue.time = -1, which is read-only in the LOM.
+    # Both now move the playhead to the target time, use Live's own toggle,
+    # verify the result, and restore the playhead.
+
+    CUE_TIME_TOLERANCE = 0.01  # beats; set_or_delete_cue may snap to the grid
+
+    def _find_cue_at(self, time, tolerance=None):
+        """Return (index, cue) for the cue point nearest `time` within tolerance, else (None, None)."""
+        if tolerance is None:
+            tolerance = self.CUE_TIME_TOLERANCE
+        best = (None, None)
+        best_delta = tolerance
+        if hasattr(self._song, 'cue_points'):
+            for i, cue in enumerate(self._song.cue_points):
+                delta = abs(float(cue.time) - float(time))
+                if delta <= best_delta:
+                    best = (i, cue)
+                    best_delta = delta
+        return best
+
     def _create_locator(self, time, name):
-        """Create a new locator/cue point"""
+        """Create (or rename) a locator/cue point at `time` (beats) called `name`."""
         try:
-            if hasattr(self._song, 'set_or_delete_cue'):
-                self._song.set_or_delete_cue()
-                result = {
-                    "created": True,
-                    "time": time,
-                    "name": name
-                }
-            else:
-                result = {
-                    "created": False,
-                    "error": "Locator creation not available"
-                }
-            return result
+            if not hasattr(self._song, 'set_or_delete_cue'):
+                return {"created": False, "error": "Locator creation not available"}
+            time = float(time)
+            if time < 0:
+                raise ValueError("time must be >= 0 beats")
+
+            index, cue = self._find_cue_at(time)
+            created = False
+            if cue is None:
+                previous_time = self._song.current_song_time
+                try:
+                    self._song.current_song_time = time
+                    self._song.set_or_delete_cue()
+                    index, cue = self._find_cue_at(time, tolerance=0.5)
+                finally:
+                    self._song.current_song_time = previous_time
+                if cue is None:
+                    return {"created": False,
+                            "error": "No cue point appeared near time {0}".format(time)}
+                created = True
+
+            if name:
+                cue.name = name
+
+            return {
+                "created": created,
+                "already_existed": not created,
+                "index": index,
+                "time": float(cue.time),
+                "requested_time": time,
+                "name": cue.name
+            }
         except Exception as e:
             self.log_message("Error creating locator: " + str(e))
             raise
 
     def _delete_locator(self, locator_index):
-        """Delete a locator"""
+        """Delete the locator/cue point at `locator_index` (as listed by get_locators)."""
         try:
-            if hasattr(self._song, 'cue_points') and locator_index < len(self._song.cue_points):
-                cue = self._song.cue_points[locator_index]
-                cue_name = cue.name
-                cue.time = -1  # Setting time to -1 deletes the cue point
-                result = {
-                    "deleted": True,
-                    "locator_index": locator_index,
-                    "name": cue_name
-                }
-            else:
-                result = {
-                    "deleted": False,
-                    "error": "Locator not found"
-                }
-            return result
+            cues = list(self._song.cue_points) if hasattr(self._song, 'cue_points') else []
+            if locator_index < 0 or locator_index >= len(cues):
+                return {"deleted": False, "error": "Locator not found"}
+            cue = cues[locator_index]
+            cue_name = cue.name
+            cue_time = float(cue.time)
+
+            previous_time = self._song.current_song_time
+            try:
+                self._song.current_song_time = cue_time
+                self._song.set_or_delete_cue()
+            finally:
+                self._song.current_song_time = previous_time
+
+            still_there, _ = self._find_cue_at(cue_time)
+            if still_there is not None:
+                return {"deleted": False, "locator_index": locator_index, "name": cue_name,
+                        "time": cue_time, "error": "Cue point still present after toggle"}
+            return {"deleted": True, "locator_index": locator_index,
+                    "name": cue_name, "time": cue_time}
         except Exception as e:
             self.log_message("Error deleting locator: " + str(e))
             raise
