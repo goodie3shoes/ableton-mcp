@@ -24,7 +24,7 @@ MCP_COMMAND_DELAY = float(os.environ.get("MCP_COMMAND_DELAY", "0.05"))
 MCP_RETRY_DELAY = float(os.environ.get("MCP_RETRY_DELAY", "1.0"))
 MCP_MAX_CONNECT_ATTEMPTS = int(os.environ.get("MCP_MAX_CONNECT_ATTEMPTS", "3"))
 ABLETON_HOST = os.environ.get("ABLETON_HOST", "localhost")
-ABLETON_PORT = int(os.environ.get("ABLETON_PORT", "9877"))
+ABLETON_PORT = int(os.environ.get("ABLETON_PORT", "6969"))
 
 @dataclass
 class AbletonConnection:

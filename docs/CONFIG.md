@@ -30,14 +30,14 @@ This document describes all configuration options for AbletonMCP.
 | `MCP_RETRY_DELAY` | `1.0` | Delay between connection retry attempts |
 | `MCP_MAX_CONNECT_ATTEMPTS` | `3` | Maximum connection attempts before failing |
 | `ABLETON_HOST` | `localhost` | Hostname of the Ableton Remote Script |
-| `ABLETON_PORT` | `9877` | Port for socket communication |
+| `ABLETON_PORT` | `6969` | Port for socket communication |
 
 ### Ableton Connection
 
 | Variable | Default | Description |
 |----------|---------|-------------|
 | `ABLETON_HOST` | `localhost` | Hostname of the Ableton Remote Script |
-| `ABLETON_PORT` | `9877` | Port for socket communication |
+| `ABLETON_PORT` | `6969` | Port for socket communication |
 | `ABLETON_MAX_RETRIES` | `2` | Number of connection retry attempts |
 | `ABLETON_CONNECT_TIMEOUT` | `5.0` | Connection timeout in seconds |
 | `ABLETON_RECV_TIMEOUT` | `15.0` | Receive timeout in seconds |
@@ -47,7 +47,7 @@ This document describes all configuration options for AbletonMCP.
 
 | Variable | Default | Description |
 |----------|---------|-------------|
-| `ABLETON_MCP_PORT` | `9877` | Port for socket server |
+| `ABLETON_MCP_PORT` | `6969` | Port for socket server |
 | `ABLETON_MCP_HOST` | `localhost` | Host to bind socket server |
 | `ABLETON_MCP_CLIENT_TIMEOUT` | `300.0` | Client connection timeout (5 min) |
 | `ABLETON_MCP_MAX_CLIENTS` | `10` | Maximum concurrent clients |
@@ -149,7 +149,7 @@ If running behind a reverse proxy (nginx, Traefik, etc.):
 REST_API_HOST=127.0.0.1
 REST_API_PORT=8000
 ABLETON_HOST=localhost
-ABLETON_PORT=9877
+ABLETON_PORT=6969
 ```
 
 ### Production (Single Machine)
@@ -164,7 +164,7 @@ RATE_LIMIT_REQUESTS=60
 RATE_LIMIT_WINDOW=60
 CORS_ORIGINS=https://your-app.com
 ABLETON_HOST=localhost
-ABLETON_PORT=9877
+ABLETON_PORT=6969
 ABLETON_MAX_RETRIES=3
 ABLETON_CONNECT_TIMEOUT=10.0
 ```
@@ -182,7 +182,7 @@ RATE_LIMIT_REQUESTS=60
 RATE_LIMIT_WINDOW=60
 CORS_ORIGINS=https://your-app.com
 ABLETON_HOST=localhost
-ABLETON_PORT=9877
+ABLETON_PORT=6969
 ```
 
 ### Remote Ableton
@@ -192,11 +192,11 @@ For connecting to Ableton on a different machine:
 ```bash
 # REST API Server (Client Machine)
 ABLETON_HOST=192.168.1.100
-ABLETON_PORT=9877
+ABLETON_PORT=6969
 
 # Remote Script (Ableton Machine)
 ABLETON_MCP_HOST=0.0.0.0  # Accept external connections
-ABLETON_MCP_PORT=9877
+ABLETON_MCP_PORT=6969
 ```
 
 **Warning:** Only expose the Remote Script to trusted networks. Consider using SSH tunneling instead.
@@ -214,7 +214,7 @@ RATE_LIMIT_ENABLED=true
 RATE_LIMIT_REQUESTS=300
 RATE_LIMIT_WINDOW=60
 ABLETON_HOST=localhost
-ABLETON_PORT=9877
+ABLETON_PORT=6969
 ABLETON_MAX_RETRIES=1
 ABLETON_CONNECT_TIMEOUT=3.0
 ABLETON_RECV_TIMEOUT=10.0
@@ -254,7 +254,7 @@ ENV REST_API_HOST=0.0.0.0
 ENV REST_API_PORT=8000
 ENV REST_API_KEY=your-key
 ENV ABLETON_HOST=host.docker.internal
-ENV ABLETON_PORT=9877
+ENV ABLETON_PORT=6969
 ```
 
 Docker Compose example:
@@ -269,7 +269,7 @@ services:
       - REST_API_PORT=8000
       - REST_API_KEY=${REST_API_KEY}
       - ABLETON_HOST=host.docker.internal
-      - ABLETON_PORT=9877
+      - ABLETON_PORT=6969
     ports:
       - "8000:8000"
 ```

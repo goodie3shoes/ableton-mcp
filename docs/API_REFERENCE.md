@@ -109,7 +109,7 @@ All errors return JSON with this format:
 
 **503 - Ableton Not Connected:**
 ```json
-{"error": "Could not connect to Ableton at localhost:9877. Make sure Live is running with the AbletonMCP control surface enabled."}
+{"error": "Could not connect to Ableton at localhost:6969. Make sure Live is running with the AbletonMCP control surface enabled."}
 ```
 
 ---

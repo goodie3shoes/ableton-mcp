@@ -37,7 +37,7 @@ class TestConnectionErrors:
             mock_conn = MagicMock()
             mock_conn.send_command.side_effect = HTTPException(
                 status_code=503,
-                detail="Could not connect to Ableton at localhost:9877"
+                detail="Could not connect to Ableton at localhost:6969"
             )
 
             with patch('rest_api_server.AbletonConnection') as MockClass:

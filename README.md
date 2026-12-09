@@ -286,7 +286,7 @@ See [AbletonMCP_M4L/README.md](AbletonMCP_M4L/README.md) for detailed setup.
 
 ### Connection Issues
 - Verify AbletonMCP is selected in Ableton's Control Surface settings
-- Check that no other application is using port 9877
+- Check that no other application is using port 6969
 - Restart both Claude and Ableton Live
 
 ### Timeout Errors
@@ -306,7 +306,7 @@ See [AbletonMCP_M4L/README.md](AbletonMCP_M4L/README.md) for detailed setup.
 
 ### Communication Protocol
 
-JSON-based protocol over TCP sockets (port 9877):
+JSON-based protocol over TCP sockets (port 6969):
 
 ```json
 // Request
@@ -321,7 +321,7 @@ JSON-based protocol over TCP sockets (port 9877):
 ```
 Claude AI <-> MCP Server (Python/FastMCP) <-> Ableton Remote Script (Python)
                     |                              |
-              Port 9877 TCP                   Ableton Live API (LOM)
+              Port 6969 TCP                   Ableton Live API (LOM)
 
 REST API (FastAPI) <-> Ableton Remote Script
        |

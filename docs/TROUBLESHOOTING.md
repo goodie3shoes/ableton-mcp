@@ -19,7 +19,7 @@ Common issues and solutions for AbletonMCP.
 
 2. **Check the port is not in use:**
    ```bash
-   lsof -i :9877
+   lsof -i :6969
    ```
    If another process is using the port, either stop it or change `ABLETON_MCP_PORT`.
 

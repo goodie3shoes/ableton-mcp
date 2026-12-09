@@ -9,7 +9,7 @@ import queue
 import os
 
 # Constants for socket communication (can be overridden via environment)
-DEFAULT_PORT = int(os.environ.get("ABLETON_MCP_PORT", "9877"))
+DEFAULT_PORT = int(os.environ.get("ABLETON_MCP_PORT", "6969"))
 HOST = os.environ.get("ABLETON_MCP_HOST", "localhost")
 CLIENT_TIMEOUT = float(os.environ.get("ABLETON_MCP_CLIENT_TIMEOUT", "300.0"))  # 5 min timeout
 MAX_CLIENTS = int(os.environ.get("ABLETON_MCP_MAX_CLIENTS", "10"))

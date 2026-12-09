@@ -34,7 +34,7 @@ logger = logging.getLogger("AbletonRESTAPI")
 # ============================================================================
 
 ABLETON_HOST = os.environ.get("ABLETON_HOST", "localhost")
-ABLETON_PORT = int(os.environ.get("ABLETON_PORT", "9877"))
+ABLETON_PORT = int(os.environ.get("ABLETON_PORT", "6969"))
 MAX_RETRIES = int(os.environ.get("ABLETON_MAX_RETRIES", "2"))
 CONNECT_TIMEOUT = float(os.environ.get("ABLETON_CONNECT_TIMEOUT", "5.0"))
 RECV_TIMEOUT = float(os.environ.get("ABLETON_RECV_TIMEOUT", "15.0"))
